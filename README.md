@@ -1,29 +1,135 @@
-# SQL Injection Learning Lab (Docker)
+SQL Injection Learning Lab (Docker-Based)
+📘 Concept
 
-## Concept
-This lab demonstrates **SQL Injection (SQLi)** using a deliberately vulnerable Flask app backed by SQLite. Learners will see how injecting specially crafted input can bypass authentication and exfiltrate data. A "safe" route is included to compare parameterized queries.
+This project demonstrates SQL Injection, a common beginner-level cybersecurity vulnerability that occurs when user input is embedded into SQL queries without validation.
 
-## Services
-- `web` — Vulnerable Flask web application (exposes port `127.0.0.1:8000` on host).
-- `attacker` — Small Python container with `exploit.py` to demonstrate injection.
+Learners can safely practice performing SQL injection attacks inside a controlled Docker environment.
 
-Everything runs locally inside a Docker network and the web port is bound to `127.0.0.1` to avoid remote exposure.
+🧱 Architecture
+Container 1 — web
 
-## Files
-- `docker-compose.yml` — orchestrates the two services.
-- `web/` — Flask app, Dockerfile, DB init script.
-- `attacker/` — attacker container and exploit script.
+Vulnerable Flask web application
 
-## Why this is safe and reproducible
-- Uses SQLite (no external DB server).
-- The web port is bound to `127.0.0.1` (loopback) so the app is not reachable from outside your machine.
-- The vulnerable code runs inside containers and the data is in a local `web/data` folder for easy teardown.
-- Repeatable: `init_db.py` creates a fresh DB if missing.
+Routes:
 
-## Setup & Run
-1. Build & start containers:
-   ```bash
-   docker compose up --build
+/login – vulnerable authentication
+
+/search – vulnerable user search
+
+/safe-login – secure parameterized query example
+
+Uses SQLite database
+
+Automatically initializes sample users
+
+Container 2 — attacker
+
+Python container
+
+Contains exploit.py
+
+Demonstrates:
+
+Authentication bypass
+
+Data extraction
+
+Connected only to internal Docker network
+
+🛠 How It Works
+
+Learners can:
+
+✔ Observe SQL injection manually
+
+Bypass login using:
+
+anything' OR '1'='1
+
+
+Extract all users using:
+
+%' OR '1'='1
+
+✔ Compare vulnerable vs secure code
+
+/login vs /safe-login
+
+✔ Run attacker script
+docker exec -it sqlinj_attacker bash
+python exploit.py
+
+📦 Repository Structure
+sql-injection-lab/
+│
+├── docker-compose.yml
+│
+├── web/
+│   ├── Dockerfile
+│   ├── app.py
+│   ├── init_db.py
+│   ├── requirements.txt
+│   └── data/
+│
+└── attacker/
+    ├── Dockerfile
+    ├── exploit.py
+    └── requirements.txt
+
+▶ Setup Instructions
+1. Clone the repository
+git clone <your-repo-url>
+cd sql-injection-lab
+
+2. Start the lab
+docker compose up --build
+
+3. Access the vulnerable app
+http://127.0.0.1:8000
+
+4. Run the attacker
+docker exec -it sqlinj_attacker bash
+python exploit.py
+
+5. Stop the environment
+docker compose down
+
+🔒 Why This Lab Is Safe
+
+Runs only on 127.0.0.1
+
+Uses private Docker network
+
+SQLite database file resets automatically
+
+No external exposure
+
+Designed purely for educational use
+
+🗺 Diagram
+         ┌──────────────────┐         ┌────────────────────┐
+         │   Attacker Box   │ ----->  │ Vulnerable Web App │
+         │ (exploit.py)     │         │   (Flask + SQLite) │
+         └──────────────────┘         └────────────────────┘
+                    \                       /
+                     \                     /
+                      └──── Docker Network ┘
+
+📚 Learning Outcomes
+
+After completing this lab, learners will understand:
+
+How SQL injection works
+
+How attackers exploit dynamic queries
+
+How insecure coding leads to vulnerabilities
+
+How parameterized queries prevent SQL injection
+
+🏁 Final Notes
+
+This is a beginner-friendly, reproducible, isolated, and safe cybersecurity hands-on lab designed entirely using Docker.
 
 
 ![alt text](image.png)
