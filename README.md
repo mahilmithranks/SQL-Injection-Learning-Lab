@@ -24,3 +24,16 @@ Everything runs locally inside a Docker network and the web port is bound to `12
 1. Build & start containers:
    ```bash
    docker compose up --build
+
+
+![alt text](image.png)
+
+
+
+![alt text](image-1.png)
+
+
+![alt text](image-2.png)
+
+
+![alt text](image-3.png)
