@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  web:
+    build: ./web
+    container_name: sqlinj_web
+    ports:
+      # bind to localhost only for safety
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./web/data:/app/data
+    networks:
+      - labnet
+
+  attacker:
+    build: ./attacker
+    container_name: sqlinj_attacker
+    depends_on:
+      - web
+    networks:
+      - labnet
+    stdin_open: true
+    tty: true
+
+networks:
+  labnet:
+    driver: bridge
